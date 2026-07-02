@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evelin | Mis XV Años</title>
+
+<!-- TULIP: meta tags para preview al compartir -->
+<meta property="og:title" content="Evelin — Mis XV Años">
+<meta property="og:description" content="Viernes 25 de junio de 2027 · Tijuana, B.C.">
+<meta property="og:image" content="evelin-08.jpg">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ivory:#FBF6EE;
+    --gold:#C9A66B;
+    --gold-deep:#A6813F;
+    --bronze:#3A2E22;
+    --blush:#E8C4A0;
+    --rose-dust:#D9B8A3;
+    --night:#1C140D;
+    --night-2:#2B2015;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'EB Garamond', serif;
+    background:var(--ivory);
+    color:var(--bronze);
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Cormorant Garamond', serif; font-weight:500;}
+  .script{font-family:'Tangerine', cursive; font-weight:700;}
+  a{color:inherit;}
+  section{position:relative; padding:90px 24px; max-width:900px; margin:0 auto;}
+  .eyebrow{
+    text-transform:uppercase; letter-spacing:.28em; font-size:12px;
+    color:var(--gold-deep); text-align:center; margin-bottom:14px;
+  }
+  h2.title{font-size:clamp(32px,6vw,48px); text-align:center; margin-bottom:8px; color:var(--bronze);}
+  .subtitle{text-align:center; font-style:italic; color:var(--gold-deep); margin-bottom:48px; font-size:19px;}
+  .divider{width:60px; height:1px; background:var(--gold); margin:24px auto;}
+
+  /* ---------- HERO ---------- */
+  #hero{
+    min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:24px; position:relative; overflow:hidden;
+    background:linear-gradient(180deg, var(--night) 0%, var(--night-2) 55%, #4a3a24 100%);
+    color:var(--ivory);
+  }
+  #particles{position:absolute; inset:0; width:100%; height:100%;}
+  .hero-inner{position:relative; z-index:2;}
+  .hero-eyebrow{letter-spacing:.35em; font-size:13px; text-transform:uppercase; color:var(--blush); margin-bottom:18px;}
+  .hero-name{font-family:'Tangerine', cursive; font-weight:700; font-size:clamp(70px,16vw,150px); line-height:.9; color:var(--gold); text-shadow:0 0 40px rgba(201,166,107,.4);}
+  .hero-sub{font-family:'Cormorant Garamond', serif; font-style:italic; font-size:clamp(18px,3vw,24px); margin-top:10px; letter-spacing:.05em;}
+  .hero-date{margin-top:28px; font-size:15px; letter-spacing:.2em; text-transform:uppercase; color:var(--blush);}
+  .btn{
+    display:inline-block; margin-top:38px; padding:14px 38px;
+    border:1px solid var(--gold); color:var(--gold); text-decoration:none;
+    letter-spacing:.15em; text-transform:uppercase; font-size:13px;
+    background:transparent; cursor:pointer; transition:.3s;
+    font-family:'EB Garamond', serif;
+  }
+  .btn:hover{background:var(--gold); color:var(--night);}
+  .btn.solid{background:var(--gold); color:var(--night);}
+  .btn.solid:hover{background:var(--gold-deep);}
+
+  /* ---------- COUNTDOWN ---------- */
+  #countdown{background:var(--ivory);}
+  .cd-grid{display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margin-bottom:34px;}
+  .cd-box{
+    background:#fff; border:1px solid var(--blush); border-radius:4px;
+    min-width:82px; padding:18px 8px; text-align:center;
+    box-shadow:0 6px 20px rgba(58,46,34,.06);
+  }
+  .cd-num{font-family:'Cormorant Garamond',serif; font-size:38px; color:var(--gold-deep);}
+  .cd-label{font-size:11px; letter-spacing:.15em; text-transform:uppercase; color:var(--bronze); margin-top:4px;}
+  .center{text-align:center;}
+
+  /* ---------- BIENVENIDA ---------- */
+  #bienvenida{
+    display:grid; grid-template-columns:1fr 1.1fr; gap:50px; align-items:center;
+  }
+  #bienvenida img{width:100%; border-radius:2px; box-shadow:0 20px 50px rgba(58,46,34,.18);}
+  #bienvenida .txt p{font-size:19px; line-height:1.75; margin-bottom:16px;}
+  .padres{margin-top:30px; font-size:15px; line-height:2;}
+  .padres b{color:var(--gold-deep); display:block; font-size:11px; letter-spacing:.15em; text-transform:uppercase;}
+
+  @media(max-width:720px){
+    #bienvenida{grid-template-columns:1fr;}
+  }
+
+  /* ---------- ITINERARIO (timeline escalinata) ---------- */
+  #itinerario{background:linear-gradient(180deg,#fff, var(--ivory));}
+  .timeline{position:relative; margin-top:20px;}
+  .timeline::before{
+    content:''; position:absolute; left:29px; top:8px; bottom:8px; width:1px;
+    background:linear-gradient(var(--gold), var(--rose-dust));
+  }
+  .t-item{position:relative; padding-left:76px; margin-bottom:44px;}
+  .t-icon{
+    position:absolute; left:0; top:0; width:60px; height:60px; border-radius:50%;
+    background:#fff; border:1px solid var(--gold); display:flex; align-items:center; justify-content:center;
+    font-size:24px; box-shadow:0 6px 16px rgba(58,46,34,.1);
+  }
+  .t-time{font-size:12px; letter-spacing:.15em; text-transform:uppercase; color:var(--gold-deep); margin-bottom:2px;}
+  .t-title{font-family:'Cormorant Garamond',serif; font-size:24px;}
+  .t-place{font-size:15px; color:#6b5c4a; margin-top:2px;}
+
+  /* ---------- UBICACION ---------- */
+  .maps-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:10px;}
+  .map-card{
+    background:#fff; border:1px solid var(--blush); padding:28px 22px; text-align:center; border-radius:4px;
+  }
+  .map-card h3{font-size:22px; margin-bottom:6px;}
+  .map-card p{font-size:15px; color:#6b5c4a; margin-bottom:16px;}
+  @media(max-width:640px){.maps-grid{grid-template-columns:1fr;}}
+
+  /* ---------- VESTIMENTA ---------- */
+  #vestimenta{text-align:center;}
+  .swatches{display:flex; justify-content:center; gap:22px; flex-wrap:wrap; margin-top:26px;}
+  .swatch{display:flex; flex-direction:column; align-items:center; gap:8px;}
+  .swatch-circle{
+    width:56px; height:56px; border-radius:50%; position:relative; border:1px solid rgba(0,0,0,.08);
+  }
+  .swatch-circle::before, .swatch-circle::after{
+    content:''; position:absolute; width:2px; height:70px; background:#b23b3b; top:50%; left:50%;
+    transform-origin:center;
+  }
+  .swatch-circle::before{transform:translate(-50%,-50%) rotate(45deg);}
+  .swatch-circle::after{transform:translate(-50%,-50%) rotate(-45deg);}
+  .swatch span{font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:#6b5c4a;}
+  .dress-note{margin-top:30px; font-style:italic; color:var(--gold-deep); font-size:16px;}
+
+  /* ---------- GALERIA ---------- */
+  #galeria{padding-left:0; padding-right:0; max-width:100%;}
+  #galeria .inner-wrap{max-width:900px; margin:0 auto; padding:0 24px;}
+  .carousel{position:relative; max-width:640px; margin:0 auto; overflow:hidden; border-radius:4px; box-shadow:0 20px 50px rgba(58,46,34,.2);}
+  .carousel-track{display:flex; transition:transform .5s ease;}
+  .carousel-track img{width:100%; flex-shrink:0; display:block; aspect-ratio:3/4; object-fit:cover;}
+  .carousel-nav{
+    position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,.85);
+    border:none; width:38px; height:38px; border-radius:50%; cursor:pointer; font-size:18px; color:var(--bronze);
+  }
+  .carousel-nav.prev{left:12px;} .carousel-nav.next{right:12px;}
+  .carousel-dots{display:flex; justify-content:center; gap:8px; margin-top:16px;}
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--blush); cursor:pointer;}
+  .dot.active{background:var(--gold-deep);}
+
+  /* ---------- FAQ ---------- */
+  .faq-item{border-bottom:1px solid var(--blush); padding:18px 0;}
+  .faq-q{display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-family:'Cormorant Garamond',serif; font-size:20px;}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .3s ease; font-size:16px; color:#6b5c4a;}
+  .faq-a p{padding-top:12px;}
+  .faq-item.open .faq-a{max-height:200px;}
+  .faq-plus{font-size:22px; color:var(--gold-deep); transition:.3s;}
+  .faq-item.open .faq-plus{transform:rotate(45deg);}
+
+  /* ---------- REGALOS ---------- */
+  #regalos{text-align:center;}
+  .envelope{
+    max-width:340px; margin:30px auto 0; perspective:1200px; cursor:pointer; height:200px;
+  }
+  .envelope-inner{position:relative; width:100%; height:100%; transition:transform .6s; transform-style:preserve-3d;}
+  .envelope.flipped .envelope-inner{transform:rotateY(180deg);}
+  .envelope-face{
+    position:absolute; inset:0; backface-visibility:hidden; border-radius:6px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    border:1px solid var(--gold); padding:20px;
+  }
+  .envelope-front{background:linear-gradient(135deg,var(--blush),var(--rose-dust)); font-family:'Cormorant Garamond',serif; font-size:22px;}
+  .envelope-back{background:#fff; transform:rotateY(180deg); font-size:15px; line-height:1.7;}
+
+  /* ---------- RSVP ---------- */
+  #rsvp{background:var(--night); color:var(--ivory);}
+  #rsvp .eyebrow{color:var(--blush);}
+  #rsvp h2.title{color:var(--gold);}
+  #rsvp .subtitle{color:var(--rose-dust);}
+  .rsvp-form{max-width:440px; margin:0 auto; display:flex; flex-direction:column; gap:16px;}
+  .rsvp-form input, .rsvp-form select{
+    padding:14px; background:transparent; border:1px solid var(--gold); color:var(--ivory);
+    font-family:'EB Garamond',serif; font-size:16px; border-radius:2px;
+  }
+  .rsvp-form select option{color:#000;}
+  .rsvp-note{font-size:13px; text-align:center; color:var(--rose-dust); margin-top:18px;}
+  .rsvp-msg{text-align:center; margin-top:16px; font-style:italic; color:var(--gold); display:none;}
+
+  /* ---------- DESPEDIDA ---------- */
+  #despedida{
+    background-image:linear-gradient(rgba(28,20,13,.55), rgba(28,20,13,.75)), url('evelin-09.jpg');
+    background-size:cover; background-position:center;
+    color:var(--ivory); text-align:center; max-width:100%; padding:120px 24px;
+  }
+  #despedida .script{font-size:clamp(46px,10vw,80px); color:var(--gold);}
+  #despedida p{max-width:480px; margin:16px auto 0; font-style:italic; font-size:18px;}
+
+  /* ---------- QUICK NAV ---------- */
+  .quick-nav{position:fixed; bottom:22px; right:20px; z-index:999;}
+  .quick-nav-toggle{
+    width:52px; height:52px; border-radius:50%; border:1px solid var(--gold);
+    background:var(--night); color:var(--gold); font-size:20px; cursor:pointer;
+    box-shadow:0 6px 20px rgba(0,0,0,.3);
+  }
+  .quick-nav-menu{
+    display:none; flex-direction:column; position:absolute; bottom:64px; right:0;
+    background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 8px 24px rgba(0,0,0,.25); min-width:180px;
+  }
+  .quick-nav-menu.open{display:flex;}
+  .quick-nav-menu a{padding:13px 18px; text-decoration:none; color:var(--bronze); font-size:15px; border-bottom:1px solid #eee;}
+  .quick-nav-menu a:last-child{border-bottom:none;}
+
+  /* ---------- MUSIC BUTTON ---------- */
+  .music-toggle{
+    position:fixed; top:18px; right:18px; z-index:1000;
+    width:44px; height:44px; border-radius:50%; border:1px solid var(--gold);
+    background:rgba(28,20,13,.75); color:var(--gold); font-size:17px; cursor:pointer;
+  }
+  .music-toggle.playing{animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.12);}}
+
+  ::selection{background:var(--gold); color:#fff;}
+</style>
+</head>
+<body>
+
+<!-- ============ MUSICA OCULTA ============ -->
+<button id="musicToggle" class="music-toggle" aria-label="Música">🎵</button>
+<div style="position:absolute; width:1px; height:1px; overflow:hidden;">
+  <iframe id="ytPlayer" width="1" height="1"
+    src="https://www.youtube.com/embed/5zE-BM1hd0I?enablejsapi=1&loop=1&playlist=5zE-BM1hd0I"
+    allow="autoplay" title="música de fondo"></iframe>
+</div>
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <canvas id="particles"></canvas>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Mis quince años</div>
+    <h1 class="hero-name">Evelin</h1>
+    <div class="hero-sub">Te invito a celebrar conmigo</div>
+    <div class="hero-date">Viernes 25 de junio de 2027 · Tijuana, B.C.</div>
+    <a href="#bienvenida" class="btn">Abrir invitación</a>
+  </div>
+</section>
+
+<!-- ============ COUNTDOWN ============ -->
+<section id="countdown">
+  <div class="eyebrow">Falta muy poco</div>
+  <h2 class="title">Cuenta regresiva</h2>
+  <div class="cd-grid">
+    <div class="cd-box"><div class="cd-num" id="cd-days">00</div><div class="cd-label">Días</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-hours">00</div><div class="cd-label">Horas</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-min">00</div><div class="cd-label">Min</div></div>
+    <div class="cd-box"><div class="cd-num" id="cd-sec">00</div><div class="cd-label">Seg</div></div>
+  </div>
+  <div class="center">
+    <a class="btn solid" id="calBtn" href="#" target="_blank" rel="noopener">Agregar a mi calendario</a>
+  </div>
+</section>
+
+<!-- ============ BIENVENIDA ============ -->
+<section id="bienvenida">
+  <img src="evelin-01.jpg" alt="Evelin">
+  <div class="txt">
+    <div class="eyebrow">Bienvenida</div>
+    <h2 class="title" style="text-align:left">Un sueño hecho realidad</h2>
+    <p>Con la bendición de Dios y el amor de mi familia, llegó el día que tanto he soñado. Quiero compartir esta noche mágica contigo, celebrando quince años de vida rodeada de las personas que más quiero.</p>
+    <div class="padres">
+      <div style="margin-bottom:16px;">
+        <b>Mis padres</b>
+        Íker Martínez &amp; Camila Zepeda
+      </div>
+      <div>
+        <b>Mis padrinos</b>
+        Pedro Castelan &amp; Lizette Zepeda
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ITINERARIO ============ -->
+<section id="itinerario">
+  <div class="eyebrow">El gran día</div>
+  <h2 class="title">Itinerario</h2>
+  <p class="subtitle">Así viviremos esta noche juntos</p>
+  <div class="timeline">
+    <div class="t-item">
+      <div class="t-icon">⛪</div>
+      <div class="t-time">4:00 PM</div>
+      <div class="t-title">Misa de acción de gracias</div>
+      <div class="t-place">Parroquia San Francisco Javier · Tijuana, B.C.</div>
+    </div>
+    <div class="t-item">
+      <div class="t-icon">🥂</div>
+      <div class="t-time">7:00 PM</div>
+      <div class="t-title">Recepción</div>
+      <div class="t-place">Jardines de la Pérgola · Tijuana, B.C.</div>
+    </div>
+    <div class="t-item">
+      <div class="t-icon">🍽️</div>
+      <div class="t-time">8:00 PM</div>
+      <div class="t-title">Cena</div>
+      <div class="t-place">Jardines de la Pérgola</div>
+    </div>
+    <div class="t-item">
+      <div class="t-icon">💃</div>
+      <div class="t-time">10:00 PM</div>
+      <div class="t-title">Vals</div>
+      <div class="t-place">Jardines de la Pérgola</div>
+    </div>
+    <div class="t-item">
+      <div class="t-icon">✨</div>
+      <div class="t-time">2:00 AM</div>
+      <div class="t-title">Fin del evento</div>
+      <div class="t-place">Gracias por acompañarme</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UBICACION ============ -->
+<section id="ubicacion">
+  <div class="eyebrow">Cómo llegar</div>
+  <h2 class="title">Ubicación</h2>
+  <div class="maps-grid">
+    <div class="map-card">
+      <h3>Misa</h3>
+      <p>Parroquia San Francisco Javier, Tijuana B.C.</p>
+      <a class="btn" href="https://maps.app.goo.gl/J7oLKGb8jY1Q122v5?g_st=ic" target="_blank" rel="noopener">Ver mapa</a>
+    </div>
+    <div class="map-card">
+      <h3>Recepción</h3>
+      <p>Jardines de la Pérgola, Tijuana B.C.</p>
+      <a class="btn" href="https://maps.app.goo.gl/bVXMJwFs8Zfbi4E57?g_st=ic" target="_blank" rel="noopener">Ver mapa</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VESTIMENTA ============ -->
+<section id="vestimenta">
+  <div class="eyebrow">Código de vestimenta</div>
+  <h2 class="title">Formal</h2>
+  <p class="subtitle">Por favor evitar estos colores</p>
+  <div class="swatches">
+    <div class="swatch"><div class="swatch-circle" style="background:#e8b4c8;"></div><span>Rosa</span></div>
+    <div class="swatch"><div class="swatch-circle" style="background:#d4af37;"></div><span>Dorado</span></div>
+    <div class="swatch"><div class="swatch-circle" style="background:#39ff14;"></div><span>Fluorescente</span></div>
+  </div>
+  <div class="dress-note">Evelin lucirá tonos rosa palo y dorado — ¡ese día son solo para ella! 💛</div>
+</section>
+
+<!-- ============ GALERIA ============ -->
+<section id="galeria">
+  <div class="inner-wrap">
+    <div class="eyebrow">Momentos</div>
+    <h2 class="title">Galería</h2>
+    <div class="carousel">
+      <div class="carousel-track" id="carouselTrack">
+        <img src="evelin-01.jpg" alt="Evelin 1">
+        <img src="evelin-02.jpg" alt="Evelin 2">
+        <img src="evelin-03.jpg" alt="Evelin 3">
+        <img src="evelin-04.jpg" alt="Evelin 4">
+        <img src="evelin-05.jpg" alt="Evelin 5">
+        <img src="evelin-06.jpg" alt="Evelin 6">
+        <img src="evelin-07.jpg" alt="Evelin 7">
+        <img src="evelin-08.jpg" alt="Evelin 8">
+        <img src="evelin-09.jpg" alt="Evelin 9">
+      </div>
+      <button class="carousel-nav prev" onclick="moveCarousel(-1)">‹</button>
+      <button class="carousel-nav next" onclick="moveCarousel(1)">›</button>
+    </div>
+    <div class="carousel-dots" id="carouselDots"></div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq">
+  <div class="eyebrow">Antes de venir</div>
+  <h2 class="title">Preguntas frecuentes</h2>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)"><span>¿Hay estacionamiento?</span><span class="faq-plus">+</span></div>
+    <div class="faq-a"><p>Sí, el lugar cuenta con estacionamiento disponible para los invitados.</p></div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)"><span>¿Es un evento al aire libre?</span><span class="faq-plus">+</span></div>
+    <div class="faq-a"><p>Sí, la recepción se llevará a cabo al aire libre en los Jardines de la Pérgola.</p></div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q" onclick="toggleFaq(this)"><span>¿Es un evento para niños?</span><span class="faq-plus">+</span></div>
+    <div class="faq-a"><p>Este es un evento solo para adultos, agradecemos su comprensión.</p></div>
+  </div>
+</section>
+
+<!-- ============ REGALOS ============ -->
+<section id="regalos">
+  <div class="eyebrow">Lluvia de sobres</div>
+  <h2 class="title">Mesa de regalos</h2>
+  <p class="subtitle">Toca el sobre para más información</p>
+  <div class="envelope" id="envelope" onclick="this.classList.toggle('flipped')">
+    <div class="envelope-inner">
+      <div class="envelope-face envelope-front">💌 Toca aquí</div>
+      <div class="envelope-face envelope-back">
+        Tu presencia es el mejor regalo. Si deseas obsequiarme algo, con mucho cariño recibiré un sobre físico o detalle el día del evento. 🎁
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RSVP ============ -->
+<section id="rsvp">
+  <div class="eyebrow">Confirma tu asistencia</div>
+  <h2 class="title">RSVP</h2>
+  <p class="subtitle">Fecha límite: 11 de junio de 2027</p>
+  <form class="rsvp-form" id="rsvpForm">
+    <input type="text" id="rsvpNombre" placeholder="Tu nombre completo" required>
+    <select id="rsvpRespuesta" required>
+      <option value="" disabled selected>Selecciona tu respuesta</option>
+      <option value="Asistiré">Asistiré 🎉</option>
+      <option value="No podré asistir">No podré asistir</option>
+      <option value="Aún no lo sé">Aún no lo sé</option>
+    </select>
+    <button type="submit" class="btn solid">Enviar confirmación</button>
+  </form>
+  <div class="rsvp-msg" id="rsvpMsg">¡Gracias! Puedes volver a esta página cuando quieras para actualizar tu respuesta.</div>
+  <p class="rsvp-note">¿Prefieres confirmar por WhatsApp? <a href="https://wa.me/526642818607" target="_blank" style="color:var(--gold); text-decoration:underline;">Escríbenos aquí</a></p>
+</section>
+
+<!-- ============ DESPEDIDA ============ -->
+<section id="despedida">
+  <div class="script">Gracias por ser parte de mi historia</div>
+  <p>No puedo esperar para celebrar esta noche junto a ti. ¡Nos vemos el 25 de junio!</p>
+</section>
+
+<!-- ============ QUICK NAV ============ -->
+<div class="quick-nav">
+  <button id="quickNavToggle" class="quick-nav-toggle">☰</button>
+  <div id="quickNavMenu" class="quick-nav-menu">
+    <a href="#hero">🏠 Inicio</a>
+    <a href="#bienvenida">💛 Bienvenida</a>
+    <a href="#itinerario">📅 Itinerario</a>
+    <a href="#ubicacion">📍 Ubicación</a>
+    <a href="#galeria">📷 Galería</a>
+    <a href="#rsvp">✅ RSVP</a>
+    <a href="#regalos">🎁 Regalos</a>
+  </div>
+</div>
+
+<script>
+/* ============ PARTICULAS DORADAS ============ */
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let hero = document.getElementById('hero');
+function resizeCanvas(){ canvas.width = hero.offsetWidth; canvas.height = hero.offsetHeight; }
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+const particles = Array.from({length:60}, () => ({
+  x: Math.random()*canvas.width,
+  y: Math.random()*canvas.height,
+  r: Math.random()*2+0.5,
+  speed: Math.random()*0.4+0.1,
+  drift: Math.random()*0.3-0.15,
+  alpha: Math.random()*0.6+0.2
+}));
+function drawParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle = `rgba(201,166,107,${p.alpha})`;
+    ctx.fill();
+    p.y -= p.speed;
+    p.x += p.drift;
+    if(p.y < -10){ p.y = canvas.height+10; p.x = Math.random()*canvas.width; }
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+/* ============ COUNTDOWN ============ */
+const eventDate = new Date("2027-06-25T16:00:00-07:00").getTime();
+function updateCountdown(){
+  const now = new Date().getTime();
+  const diff = eventDate - now;
+  if(diff < 0) return;
+  const d = Math.floor(diff/(1000*60*60*24));
+  const h = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+  const m = Math.floor((diff%(1000*60*60))/(1000*60));
+  const s = Math.floor((diff%(1000*60))/1000);
+  document.getElementById('cd-days').textContent = String(d).padStart(2,'0');
+  document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-min').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-sec').textContent = String(s).padStart(2,'0');
+}
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+/* Agregar a calendario (Google Calendar link) */
+const calStart = "20270625T230000Z"; // 4pm Tijuana = 23:00 UTC
+const calEnd = "20270626T090000Z"; // 2am fin
+document.getElementById('calBtn').href =
+  `https://calendar.google.com/calendar/render?action=TEMPLATE&text=XV+A%C3%B1os+de+Evelin&dates=${calStart}/${calEnd}&details=Los+XV+a%C3%B1os+de+Evelin+Mart%C3%ADnez&location=Jardines+de+la+P%C3%A9rgola%2C+Tijuana+BC`;
+
+/* ============ CARRUSEL ============ */
+const track = document.getElementById('carouselTrack');
+const dotsWrap = document.getElementById('carouselDots');
+const totalSlides = track.children.length;
+let current = 0;
+for(let i=0;i<totalSlides;i++){
+  const dot = document.createElement('div');
+  dot.className = 'dot' + (i===0?' active':'');
+  dot.onclick = () => goToSlide(i);
+  dotsWrap.appendChild(dot);
+}
+function updateDots(){
+  [...dotsWrap.children].forEach((d,i)=> d.classList.toggle('active', i===current));
+}
+function goToSlide(i){
+  current = (i+totalSlides)%totalSlides;
+  track.style.transform = `translateX(-${current*100}%)`;
+  updateDots();
+}
+function moveCarousel(dir){ goToSlide(current+dir); }
+let autoSlide = setInterval(()=>moveCarousel(1), 5000);
+
+/* ============ FAQ ============ */
+function toggleFaq(el){
+  el.parentElement.classList.toggle('open');
+}
+
+/* ============ QUICK NAV ============ */
+document.getElementById('quickNavToggle').addEventListener('click', () => {
+  document.getElementById('quickNavMenu').classList.toggle('open');
+});
+
+/* ============ MUSICA ============ */
+let ytPlayer, playingMusic = false;
+function onYouTubeIframeAPIReady(){
+  ytPlayer = new YT.Player('ytPlayer', { events: { 'onReady': () => {} } });
+}
+document.getElementById('musicToggle').addEventListener('click', () => {
+  if(!ytPlayer) return;
+  if(playingMusic){ ytPlayer.pauseVideo(); } else { ytPlayer.playVideo(); }
+  playingMusic = !playingMusic;
+  document.getElementById('musicToggle').classList.toggle('playing');
+});
+
+/* ============ RSVP -> Google Sheets ============ */
+// TULIP: reemplaza esta URL con la de tu implementación de Apps Script (termina en /exec)
+const RSVP_ENDPOINT = "PEGA_AQUI_TU_URL_DE_APPS_SCRIPT";
+
+function getGuestId(){
+  let id = localStorage.getItem('rsvp_id_evelin');
+  if(!id){
+    id = 'g_' + Date.now() + Math.random().toString(36).slice(2);
+    localStorage.setItem('rsvp_id_evelin', id);
+  }
+  return id;
+}
+
+document.getElementById('rsvpForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const nombre = document.getElementById('rsvpNombre').value.trim();
+  const respuesta = document.getElementById('rsvpRespuesta').value;
+  if(!nombre || !respuesta) return;
+
+  try{
+    await fetch(RSVP_ENDPOINT, {
+      method: 'POST',
+      body: JSON.stringify({ id: getGuestId(), nombre, respuesta })
+    });
+  }catch(err){
+    console.error('Error enviando RSVP', err);
+  }
+  document.getElementById('rsvpMsg').style.display = 'block';
+  this.reset();
+});
+</script>
+
+</body>
+</html>
